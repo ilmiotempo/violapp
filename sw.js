@@ -1,4 +1,4 @@
-const CACHE='violapp-v02e';
+const CACHE='violapp-v10';
 const ROOT=new URL('./',self.location.href);
 const ASSETS=['./','index.html','style.css','app.js','album.js','icon.png','icon512.png','manifest.json',...Array.from({length:6},(_,i)=>'home-'+i+'.jpg'),...Array.from({length:6},(_,c)=>Array.from({length:c===5?8:6},(_,i)=>'art-'+c+'-'+i+'.png')).flat(),...Array.from({length:12},(_,i)=>'paper-'+i+'.jpg')];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(p=>new Request(new URL(p,ROOT),{cache:'reload'})));await self.skipWaiting()})()));
